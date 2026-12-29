@@ -103,7 +103,8 @@ function build(w) {
   k.at(P * 2 + 20, 0.16, -P + 12, 0.8, q => towerCrane(q, 70, 34))
       const add = (kind, x, z, size, mass, y = 0.16) => w.props.push({ kind, p: [x, y, z], yaw: rnd() * 6, size, mass })
   // Oil barrels on the pavement near the starting point
-  for (const z of [22, 24, 26]) add('barrel', R - 11, z, [0.58, 0.88, 0.58], 28)
+  for (const z of [22, 24, 26]) add('barrel', R - 11, z, [0.58, 0.88, 0.58], 28)  // Traffic cones along the kerb near the starting point
+  for (const z of [14, 17, 20]) add('cone', R - 8.6, z, [0.42, 0.72, 0.42], 3)
   for (let i = 0; i < 7; i++) add('cone', R + 6.4, -20 - i * 3, [0.42, 0.72, 0.42], 3, 0)
   for (const [x, z] of [[R - 12, 16], [R + 11.6, 6], [R - 12, -26], [-R + 12, 30], [R + 12, 52]]) add('bin', x, z, [0.6, 1.1, 0.6], 22)
   for (const [x, z, y] of [[R + 13.5, 20, 0.16], [R + 14.4, 20.3, 0.16], [R + 13.9, 20.1, 0.98]]) add('crate', x, z, [0.7, 0.7, 0.7], 14, y)
