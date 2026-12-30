@@ -97,7 +97,8 @@ function build(w) {
   const P = (kind, x, z, size, mass, y = 0) => w.props.push({ kind, p: [x, G(x, z) + y, z], yaw: rnd() * 6, size, mass })
   for (const [x, z, y] of [[44, 66, 0], [44.8, 66.4, 0], [45.4, 65.8, 0], [44.4, 66.2, 0.92], [30, 82, 0], [38, 48, 0]]) P('barrel', x, z, [0.58, 0.88, 0.58], 26, y)
   for (const [x, z, y] of [[39, 61, 0], [39.9, 61.2, 0], [39.4, 61.1, 0.85], [58, 66, 0]]) P('crate', x, z, [0.8, 0.8, 0.8], 22, y)  // Supply crates stacked beside the trail near the starting point
-  for (const [x, z, y] of [[22, 94, 0], [23, 94.3, 0], [22.5, 94.1, 0.85]]) P('crate', x, z, [0.8, 0.8, 0.8], 22, y)
+  for (const [x, z, y] of [[22, 94, 0], [23, 94.3, 0], [22.5, 94.1, 0.85]]) P('crate', x, z, [0.8, 0.8, 0.8], 22, y)  // Weathered rocks around the supply crates
+  for (const [x, z, s] of [[20.4, 93, 0.6], [24.6, 92.6, 0.45], [21.2, 91.8, 0.35]]) w.rocks.push({ x, z, y: G(x, z) - 0.1, s })
   switchBox(w, 41, 69, 0.2, on => (on ? 'Shut down the generator' : 'Start the generator'), on => (on ? 'Generator running: pump, beacon and lamps have power' : 'Generator off'))
 }
 const PUMP = [-8, 46, 0.7]
