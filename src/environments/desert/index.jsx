@@ -99,7 +99,11 @@ function build(w) {
   for (const [x, z, y] of [[39, 61, 0], [39.9, 61.2, 0], [39.4, 61.1, 0.85], [58, 66, 0]]) P('crate', x, z, [0.8, 0.8, 0.8], 22, y)  // Supply crates stacked beside the trail near the starting point
   for (const [x, z, y] of [[22, 94, 0], [23, 94.3, 0], [22.5, 94.1, 0.85]]) P('crate', x, z, [0.8, 0.8, 0.8], 22, y)  // Weathered rocks around the supply crates
   for (const [x, z, s] of [[20.4, 93, 0.6], [24.6, 92.6, 0.45], [21.2, 91.8, 0.35]]) w.rocks.push({ x, z, y: G(x, z) - 0.1, s })  // Fuel barrels beside the supply crates
-  for (const [x, z] of [[24.2, 95], [24.9, 94.4], [20.8, 95.2]]) P('barrel', x, z, [0.58, 0.88, 0.58], 26)  for (let i = 0; i < 7; i++) { const a = (i / 6) * Math.PI; P('cone', 22.6 + Math.cos(a) * 4.2, 95.4 + Math.sin(a) * 3, [0.42, 0.72, 0.42], 3) }  // Safety cones in a half circle around the supply area
+  for (const [x, z] of [[24.2, 95], [24.9, 94.4], [20.8, 95.2]]) P('barrel', x, z, [0.58, 0.88, 0.58], 26)
+  // Safety cones in a half circle around the supply area
+  for (let i = 0; i < 7; i++) { const a = (i / 6) * Math.PI; P('cone', 22.6 + Math.cos(a) * 4.2, 95.4 + Math.sin(a) * 3, [0.42, 0.72, 0.42], 3) }
+  // Pyramid of six crates: 3 at the bottom, 2 in the middle, 1 on top
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 3 - row; i++) w.props.push({ kind: 'crate', p: [21.7 + row * 0.45 + i * 0.9, G(22.6, 97) + row * 0.82, 97], yaw: 0, size: [0.8, 0.8, 0.8], mass: 22 })
   switchBox(w, 41, 69, 0.2, on => (on ? 'Shut down the generator' : 'Start the generator'), on => (on ? 'Generator running: pump, beacon and lamps have power' : 'Generator off'))
 }
 const PUMP = [-8, 46, 0.7]
